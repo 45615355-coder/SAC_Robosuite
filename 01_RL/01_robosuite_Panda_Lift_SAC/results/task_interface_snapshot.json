@@ -1,0 +1,150 @@
+{
+  "robosuite": "1.5.2",
+  "wrapper_keys": [
+    "object-state",
+    "robot0_proprio-state"
+  ],
+  "flat_observation_size": 60,
+  "returned_dtype": "float64",
+  "declared_dtype": "float32",
+  "components": [
+    {
+      "name": "robot0_joint_pos",
+      "modality": "robot0_proprio",
+      "size": 7
+    },
+    {
+      "name": "robot0_joint_pos_cos",
+      "modality": "robot0_proprio",
+      "size": 7
+    },
+    {
+      "name": "robot0_joint_pos_sin",
+      "modality": "robot0_proprio",
+      "size": 7
+    },
+    {
+      "name": "robot0_joint_vel",
+      "modality": "robot0_proprio",
+      "size": 7
+    },
+    {
+      "name": "robot0_joint_acc",
+      "modality": "robot0_proprio",
+      "size": 7
+    },
+    {
+      "name": "robot0_eef_pos",
+      "modality": "robot0_proprio",
+      "size": 3
+    },
+    {
+      "name": "robot0_eef_quat",
+      "modality": "robot0_proprio",
+      "size": 4
+    },
+    {
+      "name": "robot0_eef_quat_site",
+      "modality": "robot0_proprio",
+      "size": 4
+    },
+    {
+      "name": "robot0_gripper_qpos",
+      "modality": "robot0_proprio",
+      "size": 2
+    },
+    {
+      "name": "robot0_gripper_qvel",
+      "modality": "robot0_proprio",
+      "size": 2
+    },
+    {
+      "name": "cube_pos",
+      "modality": "object",
+      "size": 3
+    },
+    {
+      "name": "cube_quat",
+      "modality": "object",
+      "size": 4
+    },
+    {
+      "name": "gripper_to_cube_pos",
+      "modality": "object",
+      "size": 3
+    }
+  ],
+  "action_low": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+  ],
+  "action_high": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "controller": "OperationalSpaceController",
+  "input_ref_frame": "base",
+  "goal_update_mode": "achieved",
+  "base_rotation_in_world": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "control_freq": 20,
+  "model_timestep": 0.002,
+  "cube_half_size": [
+    0.02093344200745407,
+    0.02008760753157446,
+    0.020308578984135097
+  ],
+  "success_center_height_threshold": 0.8400000000000001,
+  "note": "horizon=3 only checks timeout semantics; it is not a training configuration",
+  "timeout_probe": [
+    {
+      "step": 1,
+      "reward": 0.017492157063821987,
+      "terminated": false,
+      "truncated": false,
+      "info": {},
+      "success": false
+    },
+    {
+      "step": 2,
+      "reward": 0.017506127453010487,
+      "terminated": false,
+      "truncated": false,
+      "info": {},
+      "success": false
+    },
+    {
+      "step": 3,
+      "reward": 0.017861197954907974,
+      "terminated": true,
+      "truncated": false,
+      "info": {},
+      "success": false
+    }
+  ]
+}

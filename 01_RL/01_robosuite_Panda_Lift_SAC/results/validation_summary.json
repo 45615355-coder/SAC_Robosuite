@@ -1,0 +1,26 @@
+{
+  "purpose": "Integration validation; not task-performance benchmark",
+  "training": {
+    "steps_this_run": 128,
+    "gradient_updates_this_run": 96,
+    "actor_parameters_changed": true,
+    "parameters_finite": true,
+    "replay_timeouts": 6
+  },
+  "resume": {
+    "steps_this_run": 32,
+    "gradient_updates_this_run": 32,
+    "total_timesteps": 160,
+    "parameters_finite": true
+  },
+  "independent_evaluation": {
+    "episodes": 2,
+    "horizon": 20,
+    "success_rate": 0.0
+  },
+  "playback": {
+    "window_execution_passed": true,
+    "visual_screenshot_reviewed": false
+  },
+  "formal_baseline_trained": false
+}

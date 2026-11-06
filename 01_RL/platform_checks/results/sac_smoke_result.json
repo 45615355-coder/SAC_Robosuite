@@ -1,0 +1,23 @@
+{
+  "purpose": "Windows integration smoke test, not trained task performance",
+  "robosuite": "1.5.2",
+  "stable_baselines3": "2.9.0",
+  "torch": "2.14.1+cpu",
+  "torch_cuda_build": null,
+  "cuda_available": false,
+  "tested_device": "cpu",
+  "training_steps": 256,
+  "gradient_updates": 224,
+  "actor_parameters_changed": true,
+  "parameters_finite": true,
+  "save_load_actions_match": true,
+  "evaluation_rewards": [
+    0.659435,
+    0.477996
+  ],
+  "evaluation_lengths": [
+    100,
+    100
+  ],
+  "elapsed_seconds": 26.21
+}

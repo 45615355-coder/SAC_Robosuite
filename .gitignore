@@ -1,0 +1,48 @@
+# Local environments and tools
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local-only material
+/00_deskcourse/
+/项目交接进度/
+/AGENTS.md
+/.agents/
+/.codex/
+/.aws/
+/.publishing/
+*.exe
+*.dll
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.zip
+*.pkl
+*.pt
+*.pth
+*.mp4
+
+# Credentials and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Experiment outputs: keep compact, curated reports
+**/logs/**
+**/models/**
+**/results/**
+!**/results/task_interface_snapshot.json
+!**/results/validation_summary.json
+!**/results/sac_smoke_result.json

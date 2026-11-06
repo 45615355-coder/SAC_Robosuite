@@ -1,0 +1,29 @@
+{
+  "purpose": "Interface check only; not a learning-performance experiment",
+  "seed": 42,
+  "device": "cpu",
+  "torch_threads": 2,
+  "total_timesteps": 128,
+  "env": {
+    "control_freq": 20,
+    "horizon": 20,
+    "reward_shaping": true,
+    "reward_scale": 1.0,
+    "hard_reset": true
+  },
+  "sac": {
+    "learning_rate": 0.0003,
+    "buffer_size": 1024,
+    "learning_starts": 32,
+    "batch_size": 32,
+    "tau": 0.005,
+    "gamma": 0.99,
+    "train_freq": 1,
+    "gradient_steps": 1,
+    "ent_coef": "auto",
+    "policy_kwargs": {"net_arch": [32, 32]}
+  },
+  "evaluation": {"frequency": 64, "episodes": 2, "seed_start": 10042},
+  "checkpoint_frequency": 64,
+  "save_replay_buffer": true
+}
