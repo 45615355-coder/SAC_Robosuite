@@ -2,6 +2,8 @@
 
 基于 **MuJoCo、robosuite 和 Stable-Baselines3** 的强化学习实践项目，包含 Panda Lift 的 SAC 训练、独立评估、策略回放和恢复训练，以及强化学习基础练习。
 
+想了解如何从单环境 CPU 基线走到多环境、CUDA 及 Warp，以及如何选择经验池和更新频率，可从 [Lift 训练调试教程](01_RL/01_robosuite_Panda_Lift_SAC/docs/02_训练与评估接口.md#lift-训练调试教程) 开始。
+
 ## 功能
 
 - Panda 机械臂抓取与抬升任务，使用低维仿真状态输入。
