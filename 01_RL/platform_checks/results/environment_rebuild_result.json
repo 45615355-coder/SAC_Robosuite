@@ -1,0 +1,38 @@
+{
+  "platform": "Windows",
+  "python": "3.11.3",
+  "versions": {
+    "robosuite": "1.5.2",
+    "mujoco": "3.9.0",
+    "torch": "2.14.1+cpu",
+    "numpy": "1.26.4",
+    "stable_baselines3": "2.9.0",
+    "gymnasium": "1.4.0"
+  },
+  "dependency_check": "passed",
+  "interface_tests_passed": 6,
+  "copied_files_sha256_verified": 4062,
+  "loaded_model_timesteps": {
+    "best": 590000,
+    "final": 1000000
+  },
+  "loaded_replay_buffer": {
+    "size": 200000,
+    "capacity": 200000
+  },
+  "policy_reproduction": {
+    "seed": 10043,
+    "steps": 1000,
+    "return": 973.7031351815581,
+    "final_success": true,
+    "matches_original_return": true
+  },
+  "offscreen_rgb_shape": [
+    240,
+    320,
+    3
+  ],
+  "native_viewer": "opened_rendered_and_closed",
+  "training_performed": false,
+  "ubuntu_validated": false
+}

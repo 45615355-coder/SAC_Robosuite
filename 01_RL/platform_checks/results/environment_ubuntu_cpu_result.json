@@ -1,0 +1,166 @@
+{
+  "platform": "Ubuntu 22.04.5 LTS",
+  "architecture": "x86_64",
+  "python": "3.11.18",
+  "environment_kind": "project-local Conda prefix",
+  "environment_prefix": ".venv-robosuite",
+  "training_performed": false,
+  "gpu_pytorch_validated": false,
+  "cross_system_training_validated": false,
+  "user_site_disabled": true,
+  "dependency_check": "passed",
+  "interface_tests_passed": 6,
+  "versions": {
+    "torch": "2.14.1+cpu",
+    "numpy": "1.26.4",
+    "robosuite": "1.5.2",
+    "mujoco": "3.9.0",
+    "stable-baselines3": "2.9.0",
+    "gymnasium": "1.4.0",
+    "h5py": "3.16.0",
+    "opencv-python": "4.11.0.86"
+  },
+  "core_package_imports_within_project_environment": {
+    "torch": true,
+    "numpy": true,
+    "robosuite": true,
+    "mujoco": true,
+    "stable-baselines3": true,
+    "gymnasium": true,
+    "h5py": true,
+    "opencv-python": true
+  },
+  "torch_cuda_build": null,
+  "torch_cuda_available": false,
+  "loaded_model_timesteps": {
+    "best": 590000,
+    "final": 1000000
+  },
+  "loaded_replay_buffer": {
+    "size": 200000,
+    "capacity": 200000
+  },
+  "migration_file_check": {
+    "checked_files": 210,
+    "missing": [],
+    "different": [],
+    "scope": "01_RL only; excludes __pycache__"
+  },
+  "existing_conda_environment_histories_unchanged": 5,
+  "validation_date": "2026-11-16",
+  "timezone": "Asia/Shanghai",
+  "system_graphics": {
+    "session": "x11",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "driver": "580.178.04",
+    "nvidia_smi_passed_outside_sandbox": true,
+    "driver_modified": false
+  },
+  "policy_reproduction": {
+    "model_timesteps": 590000,
+    "seed": 10043,
+    "steps": 1000,
+    "return": 973.7031342528215,
+    "windows_reference_return": 973.7031351815581,
+    "absolute_return_difference": 9.287365401178249e-07,
+    "final_success": true,
+    "max_success_streak_seconds": 48.15,
+    "purpose": "fixed-scene migration check; not generalization evaluation"
+  },
+  "offscreen": {
+    "rgb_shape": [
+      240,
+      320,
+      3
+    ],
+    "dtype": "uint8",
+    "std": 60.85823721830462,
+    "passed": true
+  },
+  "native_viewer": {
+    "opened_and_running": true,
+    "policy_steps_rendered": 100,
+    "closed_by_program": true,
+    "full_episode_rendered": false,
+    "full_playback_attempt": "Stopped before completing the episode; a separate 100-step native render check passed."
+  },
+  "indirect_version_differences_from_windows": [
+    {
+      "package": "etils",
+      "windows": "1.14.0",
+      "ubuntu": "1.15.0"
+    },
+    {
+      "package": "MarkupSafe",
+      "windows": "3.0.4",
+      "ubuntu": "3.0.3"
+    },
+    {
+      "package": "numba",
+      "windows": "0.68.0",
+      "ubuntu": "0.68.1"
+    },
+    {
+      "package": "pytest",
+      "windows": "9.1.1",
+      "ubuntu": "9.2.0"
+    },
+    {
+      "package": "quadprog",
+      "windows": "0.1.13",
+      "ubuntu": "0.1.14"
+    },
+    {
+      "package": "zipp",
+      "windows": "4.1.1",
+      "ubuntu": "4.1.2"
+    }
+  ],
+  "linux_additional_dependencies": {
+    "evdev": "2.0.0",
+    "python-xlib": "0.33"
+  },
+  "original_model_and_replay_hashes_unchanged": {
+    "best_model.zip": true,
+    "final_model.zip": true,
+    "replay_buffer.pkl": true
+  },
+  "limitations": [
+    "CPU PyTorch only; CUDA network computation not configured or tested.",
+    "No policy training or resumed training performed.",
+    "Native window verified for 100 policy steps, not a full 1000-step episode.",
+    "Fixed-seed reproduction does not establish generalization or stable long-term training."
+  ],
+  "original_code_and_experiment_files_rechecked": {
+    "files": 184,
+    "different": []
+  },
+  "lift_evaluation_timing": {
+    "processor": "AMD Ryzen 7 7840H",
+    "model_timesteps": 590000,
+    "training_performed": false,
+    "single_seed": {
+      "seed": 10043,
+      "policy_steps": 1000,
+      "model_timestep_seconds": 0.002,
+      "control_timestep_seconds": 0.05,
+      "lite_physics": true,
+      "on_screen_rendering": false,
+      "offscreen_rendering": false,
+      "camera_observations": false,
+      "reset_wall_seconds": 0.3393,
+      "predict_wall_seconds": 0.2424,
+      "env_step_wall_seconds": 5.5724
+    },
+    "fixed_scenes": {
+      "seeds": [10042, 10043, 10044, 10045, 10046],
+      "parallel_processes": 4,
+      "torch_threads_per_process": 2,
+      "serial_wall_seconds_including_initialization": 33.627,
+      "parallel_wall_seconds_including_initialization": 17.202,
+      "returns_matching_at_relative_tolerance": 1e-9,
+      "success_flags_and_fractions_matching": true,
+      "limitation": "One serial run followed by one standalone parallel run. Does not measure full training throughput. The project evaluator is serial."
+    }
+  }
+}

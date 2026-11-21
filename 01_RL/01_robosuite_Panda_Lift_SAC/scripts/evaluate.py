@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 from stable_baselines3 import SAC
 
-from common import PROJECT_ROOT, append_csv, config_for_model, evaluate, make_eval_env, write_json
+from common import PROJECT_ROOT, append_csv, config_for_model, configure_console, evaluate, make_eval_env, write_json
 
 
 def main():
@@ -18,6 +18,7 @@ def main():
     args = parser.parse_args()
     if args.episodes <= 0:
         parser.error("--episodes must be positive")
+    configure_console()
     config = config_for_model(args.model, args.config)
     torch.set_num_threads(config["torch_threads"])
     model = SAC.load(args.model, device=config["device"])

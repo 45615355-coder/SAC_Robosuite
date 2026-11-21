@@ -1,14 +1,54 @@
 """Check task semantics on real MuJoCo, without policy training."""
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 import numpy as np
+from stable_baselines3 import SAC
 from stable_baselines3.common.env_checker import check_env
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from lift_env import LiftEnv
+from train import ExperimentCallback, make_training_env
+
+
+class ParallelSamplingTests(unittest.TestCase):
+    def test_four_workers_store_all_transitions_before_interrupt(self):
+        class StopAfterTwoBatches(ExperimentCallback):
+            def _on_step(self):
+                if self.num_timesteps == 8:
+                    self.request_stop(None, None)
+                return True
+
+        config = {"seed": 42, "n_envs": 4, "env": {"horizon": 2}}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            env = make_training_env(config, path)
+            try:
+                model = SAC("MlpPolicy", env, seed=42, device="cpu", buffer_size=8,
+                            learning_starts=8, train_freq=1, gradient_steps=4,
+                            policy_kwargs={"net_arch": [8]})
+                callback = StopAfterTwoBatches(config, None, path, path)
+                model._setup_learn(total_timesteps=8, callback=callback)
+                self.assertEqual(model._last_obs.shape, (4, 60))
+                self.assertEqual(len(np.unique(model._last_obs, axis=0)), 4)
+
+                rollout_args = (env, callback, model.train_freq, model.replay_buffer)
+                rollout = model.collect_rollouts(*rollout_args, learning_starts=8)
+                self.assertEqual(rollout.episode_timesteps, 4)
+                with self.assertRaises(KeyboardInterrupt):
+                    model.collect_rollouts(*rollout_args, learning_starts=8)
+
+                replay = model.replay_buffer
+                self.assertEqual(model.num_timesteps, 8)
+                self.assertEqual(model._n_updates, 0)
+                self.assertEqual(replay.size() * replay.n_envs, 8)
+                np.testing.assert_array_equal(replay.timeouts, [[0, 0, 0, 0], [1, 1, 1, 1]])
+                self.assertEqual(len(list(path.glob("train_*.monitor.csv"))), 4)
+            finally:
+                env.close()
 
 
 class LiftInterfaceTests(unittest.TestCase):

@@ -1,0 +1,142 @@
+{
+  "protocol": {
+    "seed_start": 20042,
+    "seed_end": 20061,
+    "episodes_per_model": 20,
+    "steps_per_episode": 1000,
+    "control_freq_hz": 20,
+    "deterministic_actions": true,
+    "training_performed": false,
+    "purpose": "Initial evaluation on new seeds within the original task randomization ranges; one training run only."
+  },
+  "models": {
+    "best": {
+      "training_timesteps": 590000,
+      "evaluation_directory": "results/20261108_004904_420106/eval_20261116_215527_101656",
+      "mean_return": 518.2779222486563,
+      "std_return": 355.65019285220353,
+      "success_rate": 0.5,
+      "final_success_rate": 0.35,
+      "mean_success_fraction": 0.37684999999999996,
+      "mean_max_success_streak_seconds": 18.8425,
+      "ever_success_seeds": [
+        20042,
+        20046,
+        20047,
+        20050,
+        20052,
+        20053,
+        20057,
+        20058,
+        20060,
+        20061
+      ],
+      "final_success_seeds": [
+        20042,
+        20046,
+        20047,
+        20052,
+        20058,
+        20060,
+        20061
+      ],
+      "success_not_retained_to_end_seeds": [
+        20050,
+        20053,
+        20057
+      ],
+      "never_success_seeds": [
+        20043,
+        20044,
+        20045,
+        20048,
+        20049,
+        20051,
+        20054,
+        20055,
+        20056,
+        20059
+      ]
+    },
+    "final": {
+      "training_timesteps": 1000000,
+      "evaluation_directory": "results/20261108_004904_420106/eval_20261116_215727_874191",
+      "mean_return": 144.79482320995982,
+      "std_return": 66.85199837089567,
+      "success_rate": 0.1,
+      "final_success_rate": 0.0,
+      "mean_success_fraction": 0.01125,
+      "mean_max_success_streak_seconds": 0.5625,
+      "ever_success_seeds": [
+        20047,
+        20055
+      ],
+      "final_success_seeds": [],
+      "success_not_retained_to_end_seeds": [
+        20047,
+        20055
+      ],
+      "never_success_seeds": [
+        20042,
+        20043,
+        20044,
+        20045,
+        20046,
+        20048,
+        20049,
+        20050,
+        20051,
+        20052,
+        20053,
+        20054,
+        20056,
+        20057,
+        20058,
+        20059,
+        20060,
+        20061
+      ]
+    }
+  },
+  "paired_comparison": {
+    "best_higher_return_count": 18,
+    "final_higher_return_count": 2,
+    "best_only_final_success_count": 7,
+    "final_only_final_success_count": 0
+  },
+  "representative_cases": [
+    {
+      "model": "best",
+      "seed": 20043,
+      "outcome": "never met success height",
+      "max_success_streak_seconds": 0.0
+    },
+    {
+      "model": "best",
+      "seed": 20050,
+      "outcome": "success height held for 42.95 seconds, final success false; dropping versus lowering not distinguished"
+    },
+    {
+      "model": "best",
+      "seed": 20047,
+      "outcome": "first success at step 306 (15.3 simulation seconds), held for 34.75 seconds, final success true"
+    },
+    {
+      "model": "final",
+      "seed": 20047,
+      "outcome": "success height held for 11.2 seconds, final success false"
+    },
+    {
+      "model": "final",
+      "seed": 20055,
+      "outcome": "one successful step, 0.05 simulation seconds, final success false"
+    }
+  ],
+  "limitations": [
+    "One pair of checkpoints from one training sequence; no replay-capacity intervention performed.",
+    "Twenty evaluation seeds do not establish a precise population success probability.",
+    "Success metrics use cube height; fingerpad grasp was not checked for these new seeds.",
+    "Mean maximum success streak is averaged over all 20 episodes, including zeros.",
+    "These scenes should be treated as validation scenes if used for subsequent design decisions."
+  ]
+}

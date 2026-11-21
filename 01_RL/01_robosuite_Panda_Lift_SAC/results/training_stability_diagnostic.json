@@ -1,0 +1,115 @@
+{
+  "method": {
+    "source": "Recorded training CSVs and CPU inference on final policies with their matching saved replay buffers.",
+    "replay_samples_per_run": 8192,
+    "sampling_seed": 20261121,
+    "critic_loss": "Mean of the two critics' mean squared residuals against the SAC soft target.",
+    "high_reward_transition_threshold_exclusive": 0.999,
+    "scope": "Observed diagnostics from individual runs. Device, number of environments and replay capacity differ across configurations."
+  },
+  "runs": {
+    "old_single_200k": {
+      "n_envs": 1,
+      "final_training_steps": 1000000,
+      "final_replay_transitions": 200000,
+      "training_critic_loss_samples": [
+        {
+          "step": 590000,
+          "critic_loss": 161.227
+        },
+        {
+          "step": 800000,
+          "critic_loss": 1807.614
+        },
+        {
+          "step": 1000000,
+          "critic_loss": 43855.922
+        }
+      ],
+      "final_replay_probe": {
+        "critic_loss": 59789.203,
+        "absolute_td_residual_p95": 424.278,
+        "high_reward_fraction": 0.05993652,
+        "absolute_joint_acceleration_p99": 21.54,
+        "absolute_joint_acceleration_max": 325.98,
+        "alpha": 2.703046,
+        "estimated_mean_policy_entropy": -7.00164,
+        "target_entropy": -7.0
+      }
+    },
+    "cpu16_200k": {
+      "n_envs": 16,
+      "final_training_steps": 1000000,
+      "final_replay_transitions": 200000,
+      "training_critic_loss_samples": [],
+      "final_replay_probe": {
+        "critic_loss": 96.936,
+        "absolute_td_residual_p95": 19.152,
+        "high_reward_fraction": 0.13769531,
+        "absolute_joint_acceleration_p99": 22.508,
+        "absolute_joint_acceleration_max": 315.353,
+        "alpha": 0.114875,
+        "estimated_mean_policy_entropy": -7.000857,
+        "target_entropy": -7.0
+      }
+    },
+    "cuda4_1m": {
+      "n_envs": 4,
+      "final_training_steps": 1000000,
+      "final_replay_transitions": 1000000,
+      "training_critic_loss_samples": [
+        {
+          "step": 348000,
+          "critic_loss": 32.813
+        },
+        {
+          "step": 500000,
+          "critic_loss": 1192.954
+        },
+        {
+          "step": 1000000,
+          "critic_loss": 9.977
+        }
+      ],
+      "final_replay_probe": {
+        "critic_loss": 10.943,
+        "absolute_td_residual_p95": 6.441,
+        "high_reward_fraction": 0.00854492,
+        "absolute_joint_acceleration_p99": 23.3,
+        "absolute_joint_acceleration_max": 174.657,
+        "alpha": 0.020031,
+        "estimated_mean_policy_entropy": -6.726635,
+        "target_entropy": -7.0
+      }
+    },
+    "cuda8_500k": {
+      "n_envs": 8,
+      "final_training_steps": 1000000,
+      "final_replay_transitions": 500000,
+      "training_critic_loss_samples": [
+        {
+          "step": 352000,
+          "critic_loss": 1218.521
+        },
+        {
+          "step": 400000,
+          "critic_loss": 12197.327
+        },
+        {
+          "step": 1000000,
+          "critic_loss": 246971.709
+        }
+      ],
+      "final_replay_probe": {
+        "critic_loss": 151658.781,
+        "absolute_td_residual_p95": 711.32,
+        "high_reward_fraction": 0.00048828,
+        "absolute_joint_acceleration_p99": 22.731,
+        "absolute_joint_acceleration_max": 177.452,
+        "alpha": 3.057745,
+        "estimated_mean_policy_entropy": -7.245412,
+        "target_entropy": -7.0
+      }
+    }
+  }
+}

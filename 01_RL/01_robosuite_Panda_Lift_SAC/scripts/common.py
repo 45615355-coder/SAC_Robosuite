@@ -2,6 +2,7 @@
 
 import csv
 import json
+import logging
 import platform
 import time
 from pathlib import Path
@@ -12,6 +13,7 @@ import stable_baselines3
 import torch
 
 from lift_env import LiftEnv
+from robosuite.utils.log_utils import ROBOSUITE_DEFAULT_LOGGER
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +22,11 @@ METRIC_KEYS = (
     "episode_success", "final_success", "first_success_step",
     "success_fraction", "max_success_streak_seconds",
 )
+
+
+def configure_console():
+    """Suppress repeated environment INFO messages; keep warnings and errors."""
+    ROBOSUITE_DEFAULT_LOGGER.setLevel(logging.WARNING)
 
 
 def read_config(path):
@@ -56,8 +63,11 @@ def config_for_model(model_path, config_path=None):
 
 def evaluate(model, env, seeds, render=False):
     """Every checkpoint uses the same explicit evaluation seed list."""
+    seeds = list(seeds)
+    print(f'[评估] 正在评估，共 {len(seeds)} 轮，每轮最多 {env.raw.horizon} 步', flush=True)
     rows = []
-    for seed in seeds:
+    for episode, seed in enumerate(seeds, start=1):
+        episode_started = time.perf_counter()
         observation, _ = env.reset(seed=int(seed))
         total_reward = 0.0
         steps = 0
@@ -77,6 +87,9 @@ def evaluate(model, env, seeds, render=False):
                 break
         rows.append({"seed": int(seed), "return": total_reward, "length": steps,
                      **{key: info[key] for key in METRIC_KEYS}})
+        print(f'[评估] 已评估 {episode}/{len(seeds)}，本轮执行 {steps} 步，回报={total_reward:.3f}，'
+              f'曾成功={info["episode_success"]}，耗时={time.perf_counter() - episode_started:.1f}秒',
+              flush=True)
     summary = {
         "episodes": len(rows),
         "mean_return": float(np.mean([r["return"] for r in rows])),

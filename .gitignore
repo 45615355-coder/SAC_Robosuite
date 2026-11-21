@@ -31,6 +31,8 @@ Thumbs.db
 *.pt
 *.pth
 *.mp4
+*.webm
+*.log
 
 # Credentials and machine-specific configuration
 .env
@@ -46,3 +48,13 @@ Thumbs.db
 !**/results/task_interface_snapshot.json
 !**/results/validation_summary.json
 !**/results/sac_smoke_result.json
+
+!**/results/environment_rebuild_result.json
+!**/results/environment_ubuntu_cpu_result.json
+!**/results/environment_autodl_gpu_result.json
+!**/results/best_model_grasp_check.json
+!**/results/checkpoint_comparison_20seeds.json
+!**/results/training_stability_diagnostic.json
+
+# Project-local download and runtime caches
+/.cache/

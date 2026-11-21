@@ -1,0 +1,47 @@
+{
+  "steps": 1000,
+  "success_steps": 963,
+  "both_pad_contact_steps": 972,
+  "success_with_both_pad_contact_steps": 963,
+  "seed": 10043,
+  "model_timesteps": 590000,
+  "final_success": true,
+  "final_both_pad_contact": true,
+  "final_cube_center_z_m": 1.2784041756211217,
+  "max_cube_center_z_m": 1.6478098999967739,
+  "max_success_streak_seconds": 48.15,
+  "training_performed": false,
+  "diagnostic": "Deterministic policy playback with native left/right fingerpad contact checks",
+  "limitations": [
+    "One fixed seed only; not a held-out generalization evaluation.",
+    "Fingerpad contacts and sustained height support grasping in this scene, but do not establish optimal motion or contact forces.",
+    "No policy updates performed."
+  ],
+  "video_review": {
+    "duration_seconds": 52.334,
+    "decoded_frames": 1384,
+    "review_method": "Timestamped keyframes, with denser inspection during grasp and lifting; interpreted alongside deterministic contact diagnostics.",
+    "video_time_ranges_seconds": [
+      {
+        "start": 6.5,
+        "end": 8.0,
+        "observation": "Approach and contact with the cube."
+      },
+      {
+        "start": 8.0,
+        "end": 20.0,
+        "observation": "Cube carried with the gripper during substantial wrist reorientation and lifting."
+      },
+      {
+        "start": 20.0,
+        "end": 52.334,
+        "observation": "Comparatively stable holding; no drop visible in inspected frames."
+      }
+    ],
+    "episode_end_shown": false,
+    "limitations": [
+      "The recording ends while the simulation window remains open. End-of-episode success is supported by the separate 1000-step diagnostic.",
+      "The recording alone cannot identify the cause of subsequent training degradation."
+    ]
+  }
+}
