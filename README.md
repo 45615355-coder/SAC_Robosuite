@@ -1,181 +1,127 @@
 # SAC_Robosuite
 
-基于 **MuJoCo、robosuite 和 Stable-Baselines3** 的强化学习实践项目，包含 Panda Lift 的 SAC 训练、独立评估、策略回放和恢复训练，以及Panda Wipe单目视觉/力反馈SAC与强化学习基础练习。
+**从 Panda 抓取到视觉与力反馈接触操作的强化学习实验。**
 
-想了解如何从单环境 CPU 基线走到多环境、CUDA 及 Warp，以及如何选择经验池和更新频率，可从 [Lift 训练调试教程](01_RL/01_robosuite_Panda_Lift_SAC/docs/02_训练与评估接口.md#lift-训练调试教程) 开始。
+基于 MuJoCo、robosuite 和 Stable-Baselines3，提供任务封装、SAC 训练、配置绑定、独立评估与回放。重点是把策略表现、仿真吞吐和失败机制分开验证，并为后续运动学 MPC 接入建立可追溯的工程基线。
 
-## 功能
+[**Panda Lift**](01_RL/01_robosuite_Panda_Lift_SAC/README.md) · [**Panda Wipe**](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/README.md) · [**环境部署**](01_RL/platform_checks/README.md) · [**文档导航**](docs/阅读指南.md)
 
-- Panda 机械臂抓取与抬升任务，使用低维仿真状态输入。
-- 60 维观测、7 维末端运动与夹爪动作，20 Hz 策略控制。
-- SAC 训练、定期评估、检查点保存与经验回放恢复。
-- 回报、任务成功率、最终成功率和连续成功时间统计。
-- 终端采用简洁输出：评估每轮完成后显示一行，训练每 5000 个交互步显示进度；详细指标保留在 CSV，警告和错误保持可见。
-- Windows 与 Ubuntu CPU 局部环境、随机种子复现与环境接口测试。
+> **当前状态**：Lift 已完成训练、迁移与 CPU/Warp 吞吐验证，仍有长期学习退化；Wipe 阶段一已冻结工程基线，原准入门禁未通过、最终盲测未使用。Wipe 阶段二 MPC 与独立安全层尚未实现。
 
-训练框架已通过端到端检查。候选配置已完成累计 1000000 步训练。固定 5 场景中，590000 步检查点的曾成功率与结束成功率均为 80%，平均回报 863.96；最终 1000000 步模型的两项成功率均为 0，平均回报 190.62。另在相同 20 个新种子 20042～20061 上，590000 步模型的曾成功率为 50%、结束成功率为 35%，最终模型分别为 10% 和 0%。这些结果支持后期性能退化，同时显示最好模型仍未可靠覆盖新场景；未验证稳定收敛。原生成功条件只检查方块高度，接触诊断需单独评价。详见 [策略实测表现](01_RL/01_robosuite_Panda_Lift_SAC/docs/02_训练与评估接口.md#当前策略实测表现) 与 [20 场景对比报告](01_RL/01_robosuite_Panda_Lift_SAC/results/checkpoint_comparison_20seeds.json)。
+## 项目一览
 
-590000 步模型在固定 seed=10043 的接触检查中，1000 步里有 963 步同时满足抬升条件和双侧指垫接触，连续成功 48.15 秒，结束仍成功。此结果支持该场景的持续夹持抬升，不代表其他场景或动作质量已验证，见 [接触检查报告](01_RL/01_robosuite_Panda_Lift_SAC/results/best_model_grasp_check.json)。
+| 项目 | 输入 → 动作 | 已有实现 | 阅读入口 |
+|---|---|---|---|
+| **01 · Panda Lift** | 60 维仿真状态 → 6 维末端运动 + 夹爪 | SAC、评估、回放、恢复；CPU 多环境与 Warp 路径 | [实现与结果](01_RL/01_robosuite_Panda_Lift_SAC/README.md) · [使用说明](01_RL/01_robosuite_Panda_Lift_SAC/使用说明.md) |
+| **02 · Panda Wipe** | 单目 RGB 特征 + 腕部力 + 本体状态，共 23 维 → 3 维平移 | 可见目标优先、遮挡记忆、PBRS、OSC 姿态保持、模型绑定 | [实现与结果](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/README.md) · [使用说明](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/使用说明.md) |
+| **平台检查** | Windows / Ubuntu / AutoDL | 独立环境、渲染、依赖与加载检查；精选验收报告 | [平台矩阵](01_RL/platform_checks/README.md) |
+| **基础练习** | 随机采样 → Monte Carlo 估计 | C++ 圆周率估计，不含策略学习 | [练习说明](01_RL/RL_course_learning/README.md) |
 
-该场景夹持后有明显的手腕重定向和较大抬升。当前奖励未约束目标抬升位置、末端姿态或动作平滑性。训练日志和最终经验池离线抽样显示，部分运行存在价值学习异常，其中一组在经验池填满前已出现损失增长。退化根因及调参效果仍待控制变量验证。 [训练稳定性诊断](01_RL/01_robosuite_Panda_Lift_SAC/docs/02_训练与评估接口.md#训练稳定性诊断)
+Lift 与 Wipe 的成功定义不同，成绩分别报告，不跨任务排名。项目不修改虚拟环境内的第三方库源码。
 
-## 目录
+## 系统分工
 
-```text
-SAC_Robosuite/
-├── 01_RL/
-│   ├── 01_robosuite_Panda_Lift_SAC/   # 机械臂 SAC 实验
-│   │   ├── configs/                  # 基线与接口检查配置
-│   │   ├── scripts/                  # 环境、训练、评估和回放
-│   │   ├── tests/                    # 环境语义测试
-│   │   ├── docs/                     # 任务定义与接口说明
-│   │   └── results/                  # 接口快照与验证摘要
-│   ├── 02_robosuite_Panda_Wipe_SAC_MPC/ # Wipe源码、配置与冻结基线摘要
-│   ├── RL_course_learning/           # 强化学习基础练习
-│   └── platform_checks/              # Windows / Ubuntu 环境检查与局部环境入口
-├── requirements.txt
-└── THIRD_PARTY_NOTICES.md
+```mermaid
+flowchart LR
+    Task[任务环境与观测] --> Policy[SAC 策略]
+    Policy --> Control[动作映射与 OSC]
+    Control --> Sim[物理仿真]
+    Sim --> Task
+    Task --> Record[配置、检查点与指标]
+    Record --> Eval[独立评估与行为诊断]
 ```
 
-## Windows 安装
+| 计算环节 | Lift 标准路径 | Lift Warp 实验路径 | Wipe 当前路径 |
+|---|---|---|---|
+| 物理仿真 | CPU MuJoCo | MuJoCo Warp GPU 批量步进 | **CPU MuJoCo** |
+| 网络更新 | CPU 或 CUDA | CUDA SAC | 云端 CUDA |
+| 图像 | 策略不读取图像 | 策略不读取图像 | 固定 RGB；云端 NVIDIA EGL |
+| 已知边界 | 并行采样不保证学习质量 | NumPy 经验池/VecEnv 边界、CPU 重置与评估仍存在 | EGL 渲染与 CUDA 网络不等于 GPU 物理 |
 
-已验证 Python 3.11。虚拟环境保存在仓库内，不修改全局 Python。
+Warp 的物理子步速度与包含控制、更新、评估、保存的训练速度是不同口径。详细数据见 [Lift 吞吐验证](01_RL/01_robosuite_Panda_Lift_SAC/README.md#panda-lift-物理步进测速)。
 
-```powershell
-git clone https://github.com/45615355-coder/SAC_Robosuite.git
-cd SAC_Robosuite
-py -3.11 -m venv .venv-robosuite
-& '.\.venv-robosuite\Scripts\python.exe' -m pip install 'torch==2.14.1' --index-url https://download.pytorch.org/whl/cpu
-& '.\.venv-robosuite\Scripts\python.exe' -m pip install -r requirements.txt
-```
+## 代表性结果
 
-依赖版本以 requirements.txt 为准；完整 Windows 环境快照见 [requirements-windows.txt](01_RL/platform_checks/requirements-windows.txt)。本机 Windows 与 Ubuntu 的网络计算均使用 CPU 版 PyTorch。AutoDL 已完成 CUDA 计算、模型与经验池重载检查，以及 100 万步的并行训练。robosuite 官方主要支持 Linux/macOS，Windows 可运行但需关注版本和渲染兼容性。
+### Panda Lift：抓取能力与训练退化
 
-## 工作目录与跨平台部署
+同一组 20 个新场景、确定性评估：
 
-Windows 依赖安装在仓库根目录的 `.venv-robosuite/`，不安装到全局 Python。CPU 版 PyTorch 先从官方 CPU 索引安装，再安装项目依赖，避免默认选择其他构建版本。需要复建完整 Windows 依赖时，在同一局部环境中安装 `01_RL/platform_checks/requirements-windows.txt`。
+| 检查点 | 回合内曾成功 | 结束时仍成功 | 平均回报 |
+|---|---:|---:|---:|
+| 590k | 10/20 | 7/20 | 518.28 |
+| 1000k final | 2/20 | 0/20 | 144.79 |
 
-项目按脚本所在位置定位配置与输出，不绑定某个盘符。切换工作目录时，应保留完整的 `models/`、`logs/` 和 `results/`，尤其是模型对应的 `logs/RUN_ID/config.json`；Windows 虚拟环境应在新位置重新创建。新建局部环境仍依赖本机安装的基础 Python，不能视作独立的便携 Python。
+结果支持后期性能退化，最好检查点也未可靠覆盖全部场景。原生成功只检查抬升高度；持续夹持与动作质量需额外诊断，不能据此直接认定经验池大小是退化原因。[20 场景报告](01_RL/01_robosuite_Panda_Lift_SAC/results/checkpoint_comparison_20seeds.json) · [训练稳定性](01_RL/01_robosuite_Panda_Lift_SAC/README.md#训练稳定性)
 
-Windows 局部环境重建已验证：依赖检查、6 项接口测试、已有模型与经验池加载、固定场景回报复现、离屏渲染和原生窗口均通过，没有为验收启动训练。见 [环境重建验证](01_RL/platform_checks/results/environment_rebuild_result.json)。
+### Panda Wipe：高覆盖率与尾部失败并存
 
-Ubuntu 使用独立的 Linux 环境；不能复制 Windows 的 `Scripts/`、DLL 或整个虚拟环境来使用。代码、配置和本地训练成果可以转移，模型、日志和结果须保持对应目录结构。跨系统续训尚未验证。
+RTX 4090 / NVIDIA EGL / CUDA 同平台，每模型 15 个既有诊断场景：
 
-## Ubuntu 使用
+| 冻结工程模型 | 擦拭率均值 ± 样本标准差（百分点） | 完整成功 `SR@100%` | 安全联合 `SR@95%` |
+|---|---:|---:|---:|
+| 主力：50 万池 seed42 / 950k | 97.00% ± 8.16 | 12/15（80.0%） | 13/15（86.7%） |
+| 参照：50 万池 seed100 / 975k | 97.73% ± 3.63 | 10/15（66.7%） | 12/15（80.0%） |
 
-Ubuntu 22.04.5 / x86_64 使用仓库内的 Conda 前缀 `.venv-robosuite/`，Python 3.11.18、CPU PyTorch 2.14.1+cpu；其他核心版本与根依赖文件一致。环境与缓存都位于仓库内，不安装到系统 Python 或 Conda base。
+安全 `SR@95%` 同时要求擦拭 ≥95%、无碰撞/限位、控制步去偏力不超 60 N；不替代原生完整成功。主力完整成功率的 Wilson 95% 区间为 **54.8%～93.0%**。
 
-在仓库根目录的 Bash 中执行：
+六模型共 90 个模型—场景运行，本批无碰撞、限位或控制步去偏力超 60 N；仍有 27 局超时。场景已参与诊断与选择，**不是未见盲测**；同题三个检查点不能合并成 N=45 独立样本。两组原三点联合门禁均未通过，`40001～40020` 保留。[全部结果与边界](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/docs/阶段一工程基线与验证摘要.md)
+
+## 从哪里开始
+
+| 你的目的 | 建议顺序 |
+|---|---|
+| 先了解研究内容 | 本页 → [Lift](01_RL/01_robosuite_Panda_Lift_SAC/README.md) / [Wipe](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/README.md) |
+| 配置环境 | [平台检查](01_RL/platform_checks/README.md) → 对应操作系统部署说明 → 依赖/接口检查 |
+| 运行已有模型 | 项目使用说明 → 准备模型及原配置 → 确定性评估 → 回放 |
+| 阅读或扩展程序 | 项目文件说明 → scripts 程序说明 → 配置与测试 |
+| 分析训练或调参 | [Lift 训练调试教程](01_RL/01_robosuite_Panda_Lift_SAC/docs/02_训练与评估接口.md#lift-训练调试教程) → [实验口径说明](docs/阅读指南.md#如何理解实验结果) |
+
+### Ubuntu 使用
+
+已有项目环境时，从仓库根目录的 Bash 执行：
 
 ```bash
 source 01_RL/platform_checks/ubuntu_env.sh
 "$rlPython" -m pip check
-"$rlPython" -m unittest discover -s "$rlProject/tests" -v
 ```
 
-`source` 仅设置当前终端的项目解释器与缓存变量，禁用用户级 Python 包，不改变默认 `python` 或 `PATH`。新建环境见 [Ubuntu 部署说明](01_RL/platform_checks/docs/Ubuntu部署.md)，评估、回放和手动训练命令见 [Bash 使用说明](01_RL/01_robosuite_Panda_Lift_SAC/使用说明.md#ubuntu-bash-命令)。Linux 实测包版本见 [Ubuntu CPU 依赖快照](01_RL/platform_checks/requirements-ubuntu-cpu.txt)。
+这两行不安装依赖、不运行训练。`source` 仅设置当前终端的项目解释器、用户包隔离和项目内缓存，不修改系统 Python、Conda base 或 shell 启动文件。环境未创建时先看 [Ubuntu 部署](01_RL/platform_checks/docs/Ubuntu部署.md)。
 
-Ubuntu 已通过依赖检查、6 项测试、已有模型与经验池加载及固定场景无窗口评估。590000 步模型在 seed=10043、1000 步回合中的回报为 973.7031342528215，结束仍成功，最长连续成功 48.15 秒；与 Windows 参考回报相差约 9.29×10⁻⁷。该对照只用于迁移验收，不是新场景泛化结果。离屏 RGB 图像为 240×320×3；原生窗口已完成 100 步策略回放并自动关闭，完整 1000 步窗口回放未完成。结果与边界见 [Ubuntu 验收报告](01_RL/platform_checks/results/environment_ubuntu_cpu_result.json)。验收未启动训练。
+### Windows 安装
 
-本机 CPU 的离线评估计时显示，固定 5 个种子使用 4 个进程时从 33.63 秒降至 17.20 秒，回报及成功指标一致。该结果来自独立测速，正式评估入口目前仍按场景顺序执行。见 [Ubuntu 验收报告](01_RL/platform_checks/results/environment_ubuntu_cpu_result.json)。
+Windows 使用项目内 venv，Ubuntu 使用独立 Linux Conda 前缀，两者不能直接复制混用。安装命令与版本快照见 [Lift 环境重建](01_RL/01_robosuite_Panda_Lift_SAC/使用说明.md#0-局部环境重建与迁移) 和 [Windows 验证说明](01_RL/platform_checks/docs/Windows_robosuite验证记录.md)。
 
-## AutoDL GPU 环境
+### AutoDL GPU 环境
 
-AutoDL Ubuntu 22.04 的独立 Conda 环境 `robosuite_SAC` 使用 Python 3.11.18、PyTorch 2.14.1+cu130 和 RTX 3090。CUDA 小型计算与反向传播、核心库导入、Panda Lift 100 步零动作仿真，以及两次硬重置后的 EGL 离屏图像已通过。离屏绘图前需要显式绑定当前渲染上下文；仅生成正确尺寸的图像数组不能证明画面正常。
+云端环境、NVIDIA EGL 上下文、镜像与数据盘边界见 [AutoDL 部署与验收](01_RL/platform_checks/docs/AutoDL部署.md)。CPU PyTorch、CUDA PyTorch、渲染后端分别核查；只看到 GPU 或生成正确尺寸的数组不足以证明整条链路正常。
 
-云端 6 项项目接口测试已通过，用时 4.785 秒。590000 步模型在 seed=10043 的 1000 步 CPU 推理评估中回报为 973.703134818847，结束成功，连续成功 48.15 秒，与本机参考回报相差约 5.66×10⁻⁷；这不是 GPU 训练测速或泛化评估。GPU 短程策略更新和模型/经验池重载已通过，实际续训仍待验证。
+当前核心版本为 Python 3.11、robosuite 1.5.2、MuJoCo 3.9.0、SB3 2.9.0；依赖以 [requirements.txt](requirements.txt) 和平台快照为准，独立 Warp 环境另见部署说明。
 
-现有基线和原有模型配置仍指定 CPU，不会因安装 GPU PyTorch 自动改为 CUDA。[GPU 接口检查配置](01_RL/01_robosuite_Panda_Lift_SAC/configs/interface_check_gpu.json) 已由使用者手动完成 128 步新策略检查：实际设备 CUDA、96 次更新、actor 参数改变且全部参数有限；模型和 128 条经验重载及 GPU 动作计算通过。这是小型流程检查，不是正式抓取实验或 GPU 加速结论。环境放系统盘以供保存镜像，数据盘不包含在镜像中。见 [AutoDL 部署与验收](01_RL/platform_checks/docs/AutoDL部署.md) 和 [验证摘要](01_RL/platform_checks/results/environment_autodl_gpu_result.json)。
+## 仓库结构与产物
 
-镜像 `robosuite_SAC_GPU_v1` 已在 RTX 4090 新实例上通过依赖与 CUDA 运算检查。Panda Lift 提供 [经验池容量对照配置](01_RL/01_robosuite_Panda_Lift_SAC/使用说明.md#经验池容量对照)，两组计划各从零训练 100 万步，仅改变 20 万与 100 万条容量。已完成的百万步结果来自不同的并行配置，单变量容量对照仍待完成。
-
-20 万条经验池配置也提供 [CPU 版本](01_RL/01_robosuite_Panda_Lift_SAC/使用说明.md#20-万条经验池的-cpu-运行)，可在同一台实例上按相同参数对比 CPU 和 CUDA 的运行速度。
-
-Panda Lift 也支持 [4 环境并行采样](01_RL/01_robosuite_Panda_Lift_SAC/使用说明.md#4-环境并行采样)。四个 CPU 子进程共享 100 万条容量的经验池，CUDA 每收集 4 条经验执行 4 次梯度更新。100 万训练步按所有环境合计。
-
-[8 环境配置](01_RL/01_robosuite_Panda_Lift_SAC/使用说明.md#8-环境采样与-50-万条经验池)提供 50 万条共享经验池、合计 100 万步的新训练。每批采集 8 条并执行 8 次更新。并发实验的耗时受共享 CPU/GPU 影响，比较经验池效果时也需固定采样环境数。
-
-[8 环境纯 CPU 配置](01_RL/01_robosuite_Panda_Lift_SAC/使用说明.md#8-环境纯-cpu-与-100-万条经验池)使用 100 万条共享经验池和合计 100 万步的预算。在同一实例还运行三组 CUDA 训练时，8 环境纯 CPU 从 1 万到 3 万步的实测是 51.42 步/秒，包含定期评估和保存。
-
-AutoDL 完成了三组 100 万步训练。使用 20 万条经验池的 16 环境 CPU 组在 Ubuntu 本机的新场景复评中，最终模型 5 轮里 4 轮曾抬起、1 轮保持到结束。另两组 CUDA 最终模型在同样的五轮中均未抬起。详细配置、耗时和检查点表现见 [多环境训练与复评](01_RL/01_robosuite_Panda_Lift_SAC/README.md#多环境训练与复评)。
-
-同一 AutoDL 实例上，Panda Lift 的 2 万到 3 万训练步窗口含定期评估和检查点保存，CPU 为 43.86 步/秒，RTX 4090 CUDA 为 34.36 步/秒。笔记本 Windows CPU 的历史同区间为 45.45 步/秒，该记录来自续训，只作参考。见 [环境验收摘要](01_RL/platform_checks/results/environment_autodl_gpu_result.json)。
-
-### MuJoCo Warp GPU 物理仿真
-
-独立 Conda 环境 `robosuite_mjwarp` 已在 AutoDL RTX 3090 和从镜像恢复的 RTX 3080 Ti 实例上通过批量刚体接触仿真与 PyTorch 共享显存检查。Panda Lift 固定控制量测试中，同机 CPU 单环境达到 20,213 物理子步/秒，3080 Ti 的 Warp 128 环境合计达到 177,966 物理子步/秒。物理测试使用同一初始状态的副本，训练吞吐使用下述包含控制和 SAC 更新的计时窗口。 [部署与验收](01_RL/platform_checks/docs/AutoDL部署.md#mujoco-warp-批量仿真验收) · [Panda Lift 实测](01_RL/01_robosuite_Panda_Lift_SAC/README.md#panda-lift-物理步进测速)
-
-Panda Lift 的 16 环境 OSC 与 Warp 联合步进已在 RTX 3080 Ti 上通过短程检查。以 2 万到 3 万步的检查点间隔计时，含定期评估和保存，CUDA Graph 将训练吞吐从 **24.58** 提升到 **36.40 步/秒**。独立 512 步同卡对照中，两种模式分别达到 **27.22** 和 **46.84 步/秒**，并通过两轮短轨迹核对。[实测数据](01_RL/platform_checks/results/environment_autodl_gpu_result.json) · [Warp 性能诊断](01_RL/01_robosuite_Panda_Lift_SAC/使用说明.md#warp-性能诊断)
-
-使用同样的 CUDA Graph 训练配置，RTX 4090 实例在该窗口达到 **66.58 步/秒**，是 RTX 3080 Ti 实例的 1.83 倍。4090 同机对照中，采样降至 4 个环境后达到 **36.68 步/秒**。这些计时包含 CPU 评估和检查点保存。[实测数据](01_RL/platform_checks/results/environment_autodl_gpu_result.json)
-
-## 快速运行
-
-在仓库根目录执行：
-
-```powershell
-$rlPython = '.\.venv-robosuite\Scripts\python.exe'
-$rlProject = '.\01_RL\01_robosuite_Panda_Lift_SAC'
-
-# 环境接口测试
-& $rlPython -m unittest discover -s "$rlProject\tests" -v
-
-# 128 步端到端检查，验证完整流程
-& $rlPython -u "$rlProject\scripts\train.py" --config "$rlProject\configs\interface_check.json"
+```text
+SAC_Robosuite/
+├── README.md                         # 仓库总览
+├── docs/阅读指南.md                    # 文档地图与实验口径
+├── 01_RL/
+│   ├── 01_robosuite_Panda_Lift_SAC/    # 抓取、训练与吞吐实验
+│   ├── 02_robosuite_Panda_Wipe_SAC_MPC/# 视觉与力反馈擦拭
+│   │   ├── 阶段一训练_v1/ … v3/       # 隔离保留的实现版本
+│   │   └── 阶段一训练_v4/             # 当前工程基线
+│   ├── platform_checks/              # 平台部署与验收
+│   └── RL_course_learning/           # 基础练习
+├── requirements.txt
+└── THIRD_PARTY_NOTICES.md
 ```
 
-训练入口打印 RUN_ID，并在 logs、models、results 中建立同名目录。将下方 RUN_ID 替换为本次输出：
+**仓库包含**源码、配置、测试、使用说明和精选小型验证报告。**需另行准备**训练权重、原模型绑定、经验池与运行日志；虚拟环境、原始视频、私人交接和课程教材不随代码分发。克隆后可以阅读及检查接口，不能直接回放未提供的模型。
 
-```powershell
-$runId = 'RUN_ID'
-$rlModel = "$rlProject\models\$runId\final_model.zip"
-& $rlPython -u "$rlProject\scripts\evaluate.py" --model $rlModel --episodes 10
-& $rlPython -u "$rlProject\scripts\play.py" --model $rlModel --episodes 3
-```
+每个编号项目通过 `README.md` 介绍实现，通过 `文件说明.md` 与 `scripts/文件说明.md` 导航，通过 `使用说明.md` 集中提供命令。所有训练由使用者手动启动；Wipe 阶段一当前不再重训或续训。
 
-128 步配置仅用于接口检查，不能据此评价抓取能力。正式候选配置使用 1000 步回合和 100000 步初始预算，尚未验证收敛：
+## 后续方向
 
-```powershell
-& $rlPython -u "$rlProject\scripts\train.py" --config "$rlProject\configs\sac_baseline.json"
-```
-
-完整运行方法见 [Panda Lift 项目说明](01_RL/01_robosuite_Panda_Lift_SAC/README.md)。
-
-## 项目说明文件
-
-每个编号复现项目维护项目根目录和 `scripts/` 两级文件说明，并在项目根目录集中维护使用命令。新增程序、路径或参数时，同步更新对应说明。
-
-Panda Lift 当前入口：
-
-- [文件说明](01_RL/01_robosuite_Panda_Lift_SAC/文件说明.md)：各文件夹和主要文件的用途。
-- [程序说明](01_RL/01_robosuite_Panda_Lift_SAC/scripts/文件说明.md)：每个程序的职责、入口与输出。
-- [使用说明](01_RL/01_robosuite_Panda_Lift_SAC/使用说明.md)：训练、评估、回放、恢复和检查命令，含参数含义及省略后的默认行为。
-
-## Panda Wipe 视觉与力反馈
-
-[Panda Wipe](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/README.md)使用固定RGB特征、腕部去偏力与本体状态组成23维观测，3维平移意图经OSC完整姿态保持执行，20Hz/500纯任务步，物理使用CPU MuJoCo。当前为V1可见优先+PBRS并取消contact/press持续正收益；阶段一已冻结工程基线，原门禁未通过、未盲测，MPC和独立安全层尚未实现。
-
-云端NVIDIA EGL/CUDA、每点15个既有诊断场景：主力seed42_950k擦拭97.00%±8.16pp、原生成功12/15、安全95为13/15；参照seed100_975k为97.73%±3.63pp、10/15和12/15。90局本批零碰撞/限位/控制步超60N，仍有尾部接触停滞与往返。逐点Wilson区间、门禁失败项和限制见[验证摘要](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/docs/阶段一工程基线与验证摘要.md)。不将重复检查点当独立N=45样本，40001～40020继续保留。
-
-- [文件说明与版本索引](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/文件说明.md)
-- [使用说明](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/使用说明.md)及[程序说明](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/scripts/文件说明.md)
-
-代码、配置、测试和小型统计摘要随仓库提供；权重、经验池、原始日志及私人交接不公开分发。下一步先核查关节控制接口与已有QP求解器，再在同冻结SAC/同关节底层上验证DLS与运动学MPC。当前没有阶段二实现或启动命令。
-
-## 实验定义
-
-Panda Lift策略直接读取仿真中的物体与机器人状态，不使用相机识别；Wipe使用上述固定RGB特征。SAC 输出运动意图，robosuite 的 OSC_POSE 控制器负责力矩执行。
-
-官方成功判据是方块中心高于桌面 4 cm，不要求持续夹持；项目同时记录结束成功率和最长连续成功时长。超时按截断处理，避免将时间上限误当作自然终止。
-
-- [任务与奖励定义](01_RL/01_robosuite_Panda_Lift_SAC/docs/01_Lift任务定义.md)
-- [训练、评估与恢复接口](01_RL/01_robosuite_Panda_Lift_SAC/docs/02_训练与评估接口.md)
-- [验证摘要](01_RL/01_robosuite_Panda_Lift_SAC/results/validation_summary.json)
+Wipe 阶段二计划接入运动学 MPC 与独立安全层，验证运动平滑、工作空间及关节约束，先核查关节执行接口与求解器。MPC 不建接触力预测模型，不预先保证消除全部尾部失败。后续 RCM 膜剥离另需验证任务模型和显微力标准，不能直接照搬 Wipe 阈值。[阶段二边界](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/README.md#阶段二方向运动学-mpc-与独立安全层)
 
 ## 依赖与来源
 
-- [robosuite](https://github.com/ARISE-Initiative/robosuite)：机器人任务、模型和控制器。
-- [MuJoCo](https://github.com/google-deepmind/mujoco)：动力学与接触仿真。
-- [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3)：SAC 实现。
-
-这是基于成熟框架组织的任务实验，不宣称从零实现 SAC 或严格复现 robosuite 历史论文基准。模型、经验回放、原始日志、虚拟环境及课程教材不纳入 Git；实验在本地生成输出。第三方许可见 [来源说明](THIRD_PARTY_NOTICES.md)。
+[robosuite](https://github.com/ARISE-Initiative/robosuite) 提供任务、机器人与控制器；[MuJoCo](https://github.com/google-deepmind/mujoco) 提供物理求解；[Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3) 提供 SAC。本仓库组织任务实验与工程验证，不宣称从零实现 SAC 或严格复现历史论文基准。第三方来源与许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

@@ -4,6 +4,19 @@
 
 Ubuntu 部署验收不调用任何训练入口，使用已有测试和保存模型。Windows 与 Linux 环境分别创建，不混用。
 
+[仓库首页](../../README.md) / [RL 实验](../README.md) / **平台检查**
+
+## 按平台选择
+
+| 平台 | 部署与使用 | 验证范围 |
+|---|---|---|
+| Windows CPU | [环境说明](docs/Windows_robosuite验证记录.md) | 局部 venv、Lift 接口与重建 |
+| Ubuntu CPU | [部署说明](docs/Ubuntu部署.md) | 独立 Linux 前缀、加载、固定场景与渲染 |
+| AutoDL CUDA / EGL | [部署说明](docs/AutoDL部署.md) | 网络更新、渲染、模型重载与实测吞吐 |
+| 独立 Warp 环境 | [批量仿真验收](docs/AutoDL部署.md#mujoco-warp-批量仿真验收) | Lift 批量物理与短程闭环；Wipe 未使用此路径 |
+
+依赖检查、原生仿真、策略评估与短程训练是不同验证层级。下方 `check_sac.py` 会更新策略；单纯检查现有环境时使用部署文档中的不训练流程。
+
 ## 内容
 
 - scripts/check_sac.py：256 步 SAC 流程检查。
