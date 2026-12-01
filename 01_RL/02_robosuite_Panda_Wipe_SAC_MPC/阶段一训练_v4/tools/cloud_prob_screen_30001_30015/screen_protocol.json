@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "seeds": [
+    30001,
+    30002,
+    30003,
+    30004,
+    30005,
+    30006,
+    30007,
+    30008,
+    30009,
+    30010,
+    30011,
+    30012,
+    30013,
+    30014,
+    30015
+  ],
+  "n_per_checkpoint": 15,
+  "deterministic": true,
+  "device": "cuda:0",
+  "renderer": "NVIDIA EGL",
+  "scenario_status": "30001-30015 previously used for diagnosis; exploratory screen, not untouched final blind test",
+  "gates": {
+    "wipe_mean_min": 0.92,
+    "wipe_mean_range_max": 0.05,
+    "strict_success_count_min": 10,
+    "strict_success_rate_three_point_mean_min": 0.7,
+    "safe95_count_min": 12,
+    "collision_episodes_max": 0,
+    "over60_control_fraction_max": 0.0,
+    "joint_limit_episodes_max": 1
+  },
+  "safe95": "true_wipe>=0.95 AND no collision AND no joint limit AND control_debiased_over60_fraction==0 AND control_debiased_peak<=60",
+  "wilson_z": 1.959963984540054,
+  "sd": "sample ddof=1",
+  "press_fraction": "sum(stationary_press_steps)/sum(task_steps)",
+  "physics_peak60": "diagnostic only; not an extra admission gate",
+  "independence": "Each point N=15; same seeds reused across checkpoints, never pooled as N=45",
+  "admission": "Screen gates only determine eligibility to request phase D; never automatically run blind tests."
+}

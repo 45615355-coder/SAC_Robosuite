@@ -1,0 +1,84 @@
+{
+  "format_version": 1,
+  "archive": "results/autodl_20261201",
+  "models": [
+    {
+      "id": "seed100_950k",
+      "group": "seed100",
+      "point": "950k",
+      "timesteps": 950000,
+      "gradient_updates": 939996,
+      "model_relative_path": "results/autodl_20261201/complete_export/wipe_v4_runs.S4jcM6UW/v4_nocontact_b500k_s100_20261129_183948/train/models/checkpoint_000950000.zip",
+      "config_relative_path": "results/autodl_20261201/complete_export/wipe_v4_runs.S4jcM6UW/v4_nocontact_b500k_s100_20261129_183948/train/models/checkpoint_000950000.zip.config.json",
+      "model_bytes": 3276720,
+      "config_bytes": 10568,
+      "model_sha256": "e7666b9091cb41748f337566d8d3ce79e49715089184b44ca691c104d2c00549",
+      "config_sha256": "ae10c00b931612a7a12ddd5185fbb602354ce8e7af625552452189edada44402"
+    },
+    {
+      "id": "seed100_975k",
+      "group": "seed100",
+      "point": "975k",
+      "timesteps": 975000,
+      "gradient_updates": 964996,
+      "model_relative_path": "results/autodl_20261201/complete_export/wipe_v4_runs.S4jcM6UW/v4_nocontact_b500k_s100_20261129_183948/train/models/checkpoint_000975000.zip",
+      "config_relative_path": "results/autodl_20261201/complete_export/wipe_v4_runs.S4jcM6UW/v4_nocontact_b500k_s100_20261129_183948/train/models/checkpoint_000975000.zip.config.json",
+      "model_bytes": 3276717,
+      "config_bytes": 10568,
+      "model_sha256": "eeba63152032b438abdda50016d7bffe14b5d867b3484ce36e7aa7957ac48866",
+      "config_sha256": "854dd6844a916cdf804eb7b6bab2322c21d6c3271cf8c41ef0aeecce6d5f032d"
+    },
+    {
+      "id": "seed100_final",
+      "group": "seed100",
+      "point": "final",
+      "timesteps": 1000000,
+      "gradient_updates": 990000,
+      "model_relative_path": "results/autodl_20261201/complete_export/wipe_v4_runs.S4jcM6UW/v4_nocontact_b500k_s100_20261129_183948/train/models/final_model.zip",
+      "config_relative_path": "results/autodl_20261201/complete_export/wipe_v4_runs.S4jcM6UW/v4_nocontact_b500k_s100_20261129_183948/train/models/final_model.zip.config.json",
+      "model_bytes": 3276709,
+      "config_bytes": 10569,
+      "model_sha256": "0263704c2fce5b0aaad22b1e5972d5246757e01804d84e2038da70952c35d2c4",
+      "config_sha256": "a2a25065d0831d085c8ef85cfd1a1005b5fa37e378afd05165dd75b8360629b8"
+    },
+    {
+      "id": "seed42_950k",
+      "group": "seed42",
+      "point": "950k",
+      "timesteps": 950000,
+      "gradient_updates": 939996,
+      "model_relative_path": "results/autodl_20261201/complete_export/wipe_v4_runs.S4jcM6UW/v4_nocontact_b500k_s42_20261129_183829/train/models/checkpoint_000950000.zip",
+      "config_relative_path": "results/autodl_20261201/complete_export/wipe_v4_runs.S4jcM6UW/v4_nocontact_b500k_s42_20261129_183829/train/models/checkpoint_000950000.zip.config.json",
+      "model_bytes": 3276731,
+      "config_bytes": 10566,
+      "model_sha256": "5ee19b0a6732a9953e464cd43fa0e7707a3a61603157e2fe405a1cb0710ca3b6",
+      "config_sha256": "58ba17ff8961a22a7fa538da4a2bd7e8c03b5e87c5416016bdf2f6c8d525e9b9"
+    },
+    {
+      "id": "seed42_975k",
+      "group": "seed42",
+      "point": "975k",
+      "timesteps": 975000,
+      "gradient_updates": 964996,
+      "model_relative_path": "results/autodl_20261201/complete_export/wipe_v4_runs.S4jcM6UW/v4_nocontact_b500k_s42_20261129_183829/train/models/checkpoint_000975000.zip",
+      "config_relative_path": "results/autodl_20261201/complete_export/wipe_v4_runs.S4jcM6UW/v4_nocontact_b500k_s42_20261129_183829/train/models/checkpoint_000975000.zip.config.json",
+      "model_bytes": 3276732,
+      "config_bytes": 10566,
+      "model_sha256": "ff45f2a981c6adba189626981253ad13fca813ff591f18a161a4b4811931fb2b",
+      "config_sha256": "4b34cd6b9b684af4640ed28ce7b90e7a32c73b6b5d59774171961616c129d44c"
+    },
+    {
+      "id": "seed42_final",
+      "group": "seed42",
+      "point": "final",
+      "timesteps": 1000000,
+      "gradient_updates": 990000,
+      "model_relative_path": "results/autodl_20261201/complete_export/wipe_v4_runs.S4jcM6UW/v4_nocontact_b500k_s42_20261129_183829/train/models/final_model.zip",
+      "config_relative_path": "results/autodl_20261201/complete_export/wipe_v4_runs.S4jcM6UW/v4_nocontact_b500k_s42_20261129_183829/train/models/final_model.zip.config.json",
+      "model_bytes": 3276704,
+      "config_bytes": 10567,
+      "model_sha256": "19fa61664bab49d9d0937212ca54a883cf563b96ed63471a43a00df784b715dc",
+      "config_sha256": "75211057dcab5e04d0e807733ee696e224d6871e5f2a18fb196754511d46ca5a"
+    }
+  ]
+}

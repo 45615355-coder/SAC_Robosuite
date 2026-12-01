@@ -1,0 +1,78 @@
+{
+  "seed": 42,
+  "task_horizon": 500,
+  "env": {
+    "control_freq": 20,
+    "horizon": 900,
+    "reward_shaping": true,
+    "reward_scale": 1.0,
+    "hard_reset": true,
+    "lite_physics": true
+  },
+  "camera_config": "camera.json",
+  "observation_config": "observation_v3_visprio.json",
+  "action": {
+    "translation_scale_m": [
+      0.02,
+      0.02,
+      0.005
+    ],
+    "orientation_gain": 1.0,
+    "orientation_matrix_world": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ]
+  },
+  "initialization": {
+    "hover_position_world_m": [
+      0.02,
+      -0.32,
+      1.13
+    ],
+    "ready_position_table_m": [
+      0.0,
+      0.0,
+      0.025
+    ],
+    "move_max_steps": 120,
+    "move_step_m": 0.04,
+    "position_tolerance_m": 0.0008,
+    "orientation_tolerance_rad": 0.01,
+    "settle_steps": 10,
+    "force_calibration_steps": 20
+  },
+  "diagnostics": {
+    "physics_force_samples": true,
+    "contact_threshold_N": 1.0,
+    "stagnation_steps": 100
+  },
+  "environment_revision": "wipe_stage1_v3_visprio_pbrs_r1",
+  "visual_target_selection": {
+    "mode": "visible_first_memory_fallback",
+    "visible_min_pixels": 1,
+    "tie_break": "row_major"
+  },
+  "pbrs_reward": {
+    "potential": "native_remaining_centroid_proximity",
+    "gamma": 0.99,
+    "coefficient": 0.25,
+    "native_reward_source_sha256": "edd15fad08241ce23f9800a326fda345960a66281eacdd89b9a5b47cf31a3ffd",
+    "sum_atol": 1e-06,
+    "sum_rtol": 1e-05,
+    "terminal_potential": 0.0,
+    "truncate_potential": "preserve"
+  }
+}

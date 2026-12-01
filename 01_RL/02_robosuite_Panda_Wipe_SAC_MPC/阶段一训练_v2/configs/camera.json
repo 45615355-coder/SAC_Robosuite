@@ -1,0 +1,11 @@
+{
+  "name": "agentview",
+  "width": 256,
+  "height": 256,
+  "position_world_m": [0.65, 0.0, 1.9],
+  "look_at_world_m": [0.15, 0.0, 0.9],
+  "fovy_degrees": 50.0,
+  "roi_polygon_normalized_xy": [[0.16, 0.31], [0.84, 0.31], [0.915, 0.728], [0.085, 0.728]],
+  "segmentation": {"dirt_hsv_lower": [8, 65, 22], "dirt_hsv_upper": [45, 255, 190], "table_min_value": 165, "table_max_saturation": 48, "tool_max_value": 135, "tool_max_saturation": 55, "tool_min_area_at_256": 12, "tool_max_area_fraction": 0.14, "tool_min_aspect_ratio": 1.8, "tool_min_rect_fill": 0.45, "tool_horizontal_opening_width_at_256": 7, "tool_row_merge_pixels_at_256": 4, "tool_min_merged_width_at_256": 20},
+  "memory": {"clear_table_confirmations": 2, "occlusion_dilation_pixels_at_256": 2}
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "wipe_rgb_force_state_v2",
+  "dimension": 23,
+  "dtype": "float32",
+  "table_origin_world_m": [0.15, 0.0, 0.9],
+  "position_scale_m": [0.5, 0.8, 0.2],
+  "velocity_scale_m_per_s": [1.0, 1.0, 1.0],
+  "force_scale_N": 60.0,
+  "force_clip": [-2.5, 2.5],
+  "distance_transform": {"type": "tanh", "scale": 3.0},
+  "channels": [
+    {"slice": [0, 3], "name": "eef_position", "source": "robot0_eef_pos", "units_before_normalization": "m", "frame": "world axes, origin at configured table center/top", "normalization": "(position-table_origin)/position_scale", "range": "unclipped finite", "invalid": "raise"},
+    {"slice": [3, 6], "name": "eef_velocity", "source": "finite difference of consecutive robot0_eef_pos, including last preparation position", "units_before_normalization": "m/s", "frame": "world", "normalization": "velocity/velocity_scale", "range": "unclipped finite", "invalid": "raise"},
+    {"slice": [6, 13], "name": "joint_position", "source": "robot0_joint_pos and fixed model joint limits", "units_before_normalization": "rad", "frame": "Panda joint coordinates", "normalization": "2*(q-lower)/(upper-lower)-1", "range": "unclipped; violation remains visible", "invalid": "raise"},
+    {"slice": [13, 16], "name": "force_xyz", "source": "wrist force minus per-episode suspended mean", "units_before_normalization": "N", "frame": "tool ft_frame local axes", "normalization": "clip(force/60,-2.5,2.5)", "range": [-2.5, 2.5], "invalid": "raise"},
+    {"slice": [16, 17], "name": "force_norm", "source": "norm of un-clipped debiased force", "units_before_normalization": "N", "frame": "rotation-invariant norm", "normalization": "clip(norm/60,0,2.5)", "range": [0, 2.5], "invalid": "raise"},
+    {"slice": [17, 18], "name": "remaining_dirt_ratio", "source": "RGB memory pixels / initial RGB dirt pixels", "units_before_normalization": "dimensionless", "frame": "fixed image ROI", "normalization": "clip(current/initial,0,1)", "range": [0, 1], "invalid": "0 when initial dirt pixels is zero; target_valid separately reports available targets"},
+    {"slice": [18, 20], "name": "direction_xy", "source": "RGB tool center to nearest remembered dirt pixel", "units_before_normalization": "unit image vector", "frame": "image x right, y down", "normalization": "vector/max(pixel_distance,epsilon)", "range": [-1, 1], "invalid": "[0,0] if tool or target invalid; also zero at zero distance"},
+    {"slice": [20, 21], "name": "distance", "source": "RGB tool center and sqrt(RGB tool component area)", "units_before_normalization": "tool pixel-area scales", "frame": "image", "normalization": "tanh(max(pixel_distance/sqrt(tool_area),0)/3.0)", "range": [0, 1], "invalid": "0 if tool or target invalid"},
+    {"slice": [21, 22], "name": "tool_valid", "source": "RGB connected-component acceptance", "units_before_normalization": "boolean", "frame": "image", "normalization": "0 or 1", "range": [0, 1], "invalid": "0"},
+    {"slice": [22, 23], "name": "target_valid", "source": "nonempty remembered RGB dirt mask", "units_before_normalization": "boolean", "frame": "image", "normalization": "0 or 1", "range": [0, 1], "invalid": "0"}
+  ],
+  "policy_raw_key_allowlist": ["robot0_eef_pos", "robot0_joint_pos"],
+  "forbidden_policy_sources": ["object-state", "wipe_centroid", "wipe_radius", "proportion_wiped", "marker*_pos", "marker*_wiped", "wiped_markers", "segmentation/depth/geom-ID images", "projected ground-truth tool pose"]
+}

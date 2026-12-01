@@ -1,6 +1,7 @@
 # 强化学习学习与复现
 
 - [01_robosuite_Panda_Lift_SAC](01_robosuite_Panda_Lift_SAC/)：Panda Lift 的 SAC 训练、评估与回放。
+- [02_robosuite_Panda_Wipe_SAC_MPC](02_robosuite_Panda_Wipe_SAC_MPC/文件说明.md)：单目RGB/腕力/状态SAC，阶段一工程基线冻结，MPC未实现。
 - [RL_course_learning](RL_course_learning/)：随机采样、Monte Carlo 等基础练习。
 - [platform_checks](platform_checks/)：Windows / Ubuntu / AutoDL 环境检查、Linux 局部环境入口与依赖快照；历史短程训练检查需用户手动运行。
 
@@ -21,3 +22,5 @@ Ubuntu 在仓库根目录执行 `source 01_RL/platform_checks/ubuntu_env.sh` 后
 AutoDL 的 `robosuite_SAC` 环境已通过 CUDA 计算、Panda Lift 物理仿真、NVIDIA EGL 离屏检查和项目接口测试。128 步 GPU 接口检查完成 96 次策略更新，模型和经验池重载通过。完整百万步训练和复评使用独立配置记录，云端实际续训仍待验证。 [云端部署说明](platform_checks/docs/AutoDL部署.md) · [多环境训练与复评](01_robosuite_Panda_Lift_SAC/README.md#多环境训练与复评)
 
 RTX 4090 实例的镜像恢复通过依赖和 CUDA 运算检查。独立 Warp 环境已完成 Panda Lift 的 CUDA Graph 训练吞吐复测。 [Warp 训练吞吐复测](01_robosuite_Panda_Lift_SAC/使用说明.md#cuda-graph-训练吞吐复测)
+
+Panda Wipe当前配置与代码保留四个兼容实现；原门禁未通过、盲测未使用，已完成90局同平台摸底与尾部机制诊断。主力seed42_950k平均擦拭97.00%、原生成功12/15、安全95为13/15；参照seed100_975k为97.73%、10/15和12/15。定义、Wilson区间及限制见[验证摘要](02_robosuite_Panda_Wipe_SAC_MPC/docs/阶段一工程基线与验证摘要.md)。阶段一不再重训，后续运动学MPC尚未开发。

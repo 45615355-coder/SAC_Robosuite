@@ -1,0 +1,39 @@
+{
+  "scope": "publication verification; no simulation, rollout or training",
+  "runtime_files_unchanged": 159,
+  "v4_offline_fixture_tests": {
+    "tests_run": 64,
+    "passed": true,
+    "failures": [],
+    "errors": [],
+    "skipped": [
+      {
+        "test": "test_revisions.BindingRevisionTests.test_real_archived_best_models_load_without_training_or_rebinding",
+        "reason": "Local-only archived weights are not distributed"
+      }
+    ],
+    "sac_learn_calls": 0,
+    "sac_train_calls": 0,
+    "native_checks_run": false
+  },
+  "cloud_tool_offline_tests": {
+    "tests_run": 19,
+    "passed": true,
+    "skipped": [
+      {
+        "test": "test_screen.ScreenTests.test_periodic1m_not_substituted_for_final",
+        "reason": "Requires non-distributed archived model ZIPs; pure offline publication check"
+      },
+      {
+        "test": "test_screen.ScreenTests.test_real_six_metadata_without_loading_policy",
+        "reason": "Requires non-distributed archived model ZIPs; pure offline publication check"
+      }
+    ],
+    "failures": 0,
+    "errors": 0
+  },
+  "blind_seed_rollouts": 0,
+  "models_distributed": false,
+  "no_machine_paths_or_credentials_detected": true,
+  "local_markdown_links_resolve": true
+}

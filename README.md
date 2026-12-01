@@ -1,6 +1,6 @@
 # SAC_Robosuite
 
-基于 **MuJoCo、robosuite 和 Stable-Baselines3** 的强化学习实践项目，包含 Panda Lift 的 SAC 训练、独立评估、策略回放和恢复训练，以及强化学习基础练习。
+基于 **MuJoCo、robosuite 和 Stable-Baselines3** 的强化学习实践项目，包含 Panda Lift 的 SAC 训练、独立评估、策略回放和恢复训练，以及Panda Wipe单目视觉/力反馈SAC与强化学习基础练习。
 
 想了解如何从单环境 CPU 基线走到多环境、CUDA 及 Warp，以及如何选择经验池和更新频率，可从 [Lift 训练调试教程](01_RL/01_robosuite_Panda_Lift_SAC/docs/02_训练与评估接口.md#lift-训练调试教程) 开始。
 
@@ -30,6 +30,7 @@ SAC_Robosuite/
 │   │   ├── tests/                    # 环境语义测试
 │   │   ├── docs/                     # 任务定义与接口说明
 │   │   └── results/                  # 接口快照与验证摘要
+│   ├── 02_robosuite_Panda_Wipe_SAC_MPC/ # Wipe源码、配置与冻结基线摘要
 │   ├── RL_course_learning/           # 强化学习基础练习
 │   └── platform_checks/              # Windows / Ubuntu 环境检查与局部环境入口
 ├── requirements.txt
@@ -150,9 +151,20 @@ Panda Lift 当前入口：
 - [程序说明](01_RL/01_robosuite_Panda_Lift_SAC/scripts/文件说明.md)：每个程序的职责、入口与输出。
 - [使用说明](01_RL/01_robosuite_Panda_Lift_SAC/使用说明.md)：训练、评估、回放、恢复和检查命令，含参数含义及省略后的默认行为。
 
+## Panda Wipe 视觉与力反馈
+
+[Panda Wipe](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/README.md)使用固定RGB特征、腕部去偏力与本体状态组成23维观测，3维平移意图经OSC完整姿态保持执行，20Hz/500纯任务步，物理使用CPU MuJoCo。当前为V1可见优先+PBRS并取消contact/press持续正收益；阶段一已冻结工程基线，原门禁未通过、未盲测，MPC和独立安全层尚未实现。
+
+云端NVIDIA EGL/CUDA、每点15个既有诊断场景：主力seed42_950k擦拭97.00%±8.16pp、原生成功12/15、安全95为13/15；参照seed100_975k为97.73%±3.63pp、10/15和12/15。90局本批零碰撞/限位/控制步超60N，仍有尾部接触停滞与往返。逐点Wilson区间、门禁失败项和限制见[验证摘要](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/docs/阶段一工程基线与验证摘要.md)。不将重复检查点当独立N=45样本，40001～40020继续保留。
+
+- [文件说明与版本索引](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/文件说明.md)
+- [使用说明](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/使用说明.md)及[程序说明](01_RL/02_robosuite_Panda_Wipe_SAC_MPC/scripts/文件说明.md)
+
+代码、配置、测试和小型统计摘要随仓库提供；权重、经验池、原始日志及私人交接不公开分发。下一步先核查关节控制接口与已有QP求解器，再在同冻结SAC/同关节底层上验证DLS与运动学MPC。当前没有阶段二实现或启动命令。
+
 ## 实验定义
 
-策略直接读取仿真中的物体与机器人状态，不使用相机识别。SAC 输出运动意图，robosuite 的 OSC_POSE 控制器负责力矩执行。
+Panda Lift策略直接读取仿真中的物体与机器人状态，不使用相机识别；Wipe使用上述固定RGB特征。SAC 输出运动意图，robosuite 的 OSC_POSE 控制器负责力矩执行。
 
 官方成功判据是方块中心高于桌面 4 cm，不要求持续夹持；项目同时记录结束成功率和最长连续成功时长。超时按截断处理，避免将时间上限误当作自然终止。
 

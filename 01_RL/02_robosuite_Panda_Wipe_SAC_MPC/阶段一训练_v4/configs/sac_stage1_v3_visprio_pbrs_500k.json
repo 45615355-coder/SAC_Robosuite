@@ -1,0 +1,41 @@
+{
+  "format_version": 2,
+  "environment_config": "stage1_osc_v3_visprio_pbrs.json",
+  "training": {
+    "seed": 42,
+    "device": "cuda",
+    "n_envs": 4,
+    "vec_env": "subproc",
+    "torch_threads": 1,
+    "total_timesteps": 1000000,
+    "checkpoint_frequency": 25000,
+    "save_replay_buffer": true,
+    "sac": {
+      "learning_rate": 0.0003,
+      "buffer_size": 500000,
+      "learning_starts": 10000,
+      "batch_size": 256,
+      "tau": 0.005,
+      "gamma": 0.99,
+      "train_freq": 1,
+      "gradient_steps": -1,
+      "ent_coef": "auto",
+      "policy_kwargs": {
+        "net_arch": [
+          256,
+          256
+        ]
+      }
+    }
+  },
+  "evaluation": {
+    "frequency": 25000,
+    "seeds": [
+      10042,
+      10043,
+      10044,
+      10045,
+      10046
+    ]
+  }
+}

@@ -58,3 +58,11 @@ Thumbs.db
 
 # Project-local download and runtime caches
 /.cache/
+
+# Wipe local research archives, personal handoffs and generated packages
+/01_RL/02_robosuite_Panda_Wipe_SAC_MPC/**/trouble/
+/01_RL/02_robosuite_Panda_Wipe_SAC_MPC/**/packages/
+/01_RL/02_robosuite_Panda_Wipe_SAC_MPC/**/selfcheck/
+*.tar.gz
+*.avi
+*.npz
